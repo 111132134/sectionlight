@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sectionlight · STL 截面台</title>
+<link rel="stylesheet" href="style.css">
+<header>
+  <h1><svg viewBox="0 0 40 40" width="34" aria-hidden="true"><path d="M2 25l18-10 18 10-18 10Z" fill="#193846"/><path d="M2 19 20 9l18 10-18 10Z" fill="#f76932" stroke="white" stroke-width="2"/><path d="M2 12 20 2l18 10-18 10Z" fill="#193846" stroke="white" stroke-width="2"/></svg>Sectionlight</h1>
+  <button id="demo">载入法兰示例</button>
+  <button id="open">打开 STL</button>
+  <input type="file" accept=".stl" hidden id="file">
+</header>
+<div role="alert" id="notice" hidden></div>
+<main>
+  <section id="stage">
+    <div class="title"><h2 id="name"></h2><span id="faces"></span></div>
+    <canvas id="model" tabindex="0" aria-label="三维模型，方向键旋转，加减键缩放"></canvas>
+    <div class="tools"><span>拖动旋转 · 滚轮缩放</span><button id="minus" aria-label="缩小">−</button><button id="home">复位</button><button id="plus" aria-label="放大">＋</button></div>
+  </section>
+  <section id="draft">
+    <div class="title"><h2 id="plane"></h2><span id="count"></span></div>
+    <canvas id="profile" aria-label="截面预览，虚线表示未闭合的路径"></canvas>
+    <div class="tools"><span id="length"></span><button id="save">导出 SVG ↓</button></div>
+  </section>
+</main>
+<div id="panel">
+  <div><label>法向轴</label><div class="axis" role="group" aria-label="法向轴"><button>X</button><button>Y</button><button>Z</button></div></div>
+  <div class="slider">
+    <label for="height">切面位置</label>
+    <input id="height" type="range" step="any">
+    <div class="marks"><span id="lo"></span><button id="middle">居中</button><span id="hi"></span></div>
+  </div>
+  <div><label for="position">坐标</label><input id="position" type="number" step="any"></div>
+  <div><label for="unit">源单位</label><select id="unit"><option>mm</option><option>cm</option><option>in</option></select></div>
+</div>
+<footer><span id="size"></span><span>STL 不记录单位，请按建模时的单位选择。</span><span>#deClaude</span></footer>
+<script src="geometry.js"></script><script src="examples/flange.js"></script><script src="view.js"></script><script src="app.js"></script>
+</html>
